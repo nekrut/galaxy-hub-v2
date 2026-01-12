@@ -1,0 +1,64 @@
+---
+import Bare from '../../../layouts/Bare.astro';
+import { getEvents, formatDate } from '../../../lib/content';
+
+// Define static paths for subsites
+export function getStaticPaths() {
+  return [
+    { params: { subsite: 'global' } },
+    { params: { subsite: 'eu' } },
+    { params: { subsite: 'us' } },
+    { params: { subsite: 'au' } },
+    { params: { subsite: 'fr' } },
+    { params: { subsite: 'freiburg' } },
+  ];
+}
+
+const { subsite } = Astro.params;
+const events = await getEvents({ subsite, upcoming: true, limit: 10 });
+---
+
+<Bare title={`Galaxy ${subsite?.toUpperCase()} Events`}>
+  <h2 style="margin-top: 0; color: #2c3143; font-size: 1.25rem; margin-bottom: 1rem;">
+    Upcoming Events
+  </h2>
+
+  {events.length > 0 ? (
+    <ul style="list-style: none; padding: 0; margin: 0;">
+      {events.map((item) => (
+        <li style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #eee;">
+          <a
+            href={item.data.external_url || `https://galaxyproject.org/events/${item.slug}/`}
+            style="color: #f47d21; text-decoration: none; font-weight: 500;"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {item.data.title}
+          </a>
+          <br />
+          <small style="color: #666;">
+            {formatDate(item.data.date)}
+            {item.data.location?.name && ` - ${item.data.location.name}`}
+          </small>
+          {item.data.tease && (
+            <p style="margin: 0.5rem 0 0; color: #444; font-size: 0.9rem;">
+              {item.data.tease}
+            </p>
+          )}
+        </li>
+      ))}
+    </ul>
+  ) : (
+    <p>No upcoming events.</p>
+  )}
+
+  <p style="margin-top: 1rem;">
+    <a
+      href={`https://galaxyproject.org/${subsite}/events/`}
+      style="color: #f47d21;"
+      target="_blank"
+    >
+      View all events &rarr;
+    </a>
+  </p>
+</Bare>

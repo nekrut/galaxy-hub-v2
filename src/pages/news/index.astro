@@ -1,0 +1,98 @@
+---
+import Default from '../../layouts/Default.astro';
+import NewsCard from '../../components/NewsCard.astro';
+import Pagination from '../../components/Pagination.astro';
+import { getNews, getAllTags } from '../../lib/content';
+
+// Get query parameters
+const url = Astro.url;
+const tag = url.searchParams.get('tag') || undefined;
+const page = parseInt(url.searchParams.get('page') || '1');
+const ITEMS_PER_PAGE = 12;
+
+// Get news with optional tag filter
+const allNews = await getNews({ tag });
+const totalPages = Math.ceil(allNews.length / ITEMS_PER_PAGE);
+const currentPage = Math.min(Math.max(1, page), totalPages);
+
+// Paginate
+const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
+const paginatedNews = allNews.slice(startIndex, startIndex + ITEMS_PER_PAGE);
+
+// Get all tags for filter
+const allTags = await getAllTags('news');
+const topTags = allTags.slice(0, 15);
+
+// Build base URL for pagination
+const baseUrl = tag ? `/news/?tag=${encodeURIComponent(tag)}` : '/news/';
+---
+
+<Default
+  title={tag ? `News tagged "${tag}"` : "News"}
+  description="Latest news and updates from the Galaxy community."
+>
+  <div class="container mx-auto px-4 py-12">
+    <!-- Header -->
+    <div class="mb-8">
+      <h1 class="text-4xl font-bold text-[--color-galaxy-blue] mb-4">
+        {tag ? `News: ${tag}` : 'Galaxy News'}
+      </h1>
+      <p class="text-gray-600 text-lg">
+        Latest updates and announcements from the Galaxy community.
+      </p>
+    </div>
+
+    <!-- Tag filter -->
+    <div class="mb-8">
+      <div class="flex flex-wrap gap-2 items-center">
+        <span class="text-sm text-gray-500">Filter by tag:</span>
+        <a
+          href="/news/"
+          class:list={[
+            'text-sm px-3 py-1 rounded-full transition-colors',
+            !tag ? 'bg-[--color-galaxy-blue] text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+          ]}
+        >
+          All
+        </a>
+        {topTags.map((t) => (
+          <a
+            href={`/news/?tag=${encodeURIComponent(t.tag)}`}
+            class:list={[
+              'text-sm px-3 py-1 rounded-full transition-colors',
+              tag === t.tag ? 'bg-[--color-galaxy-blue] text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+            ]}
+          >
+            {t.tag} ({t.count})
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <!-- Results count -->
+    <p class="text-sm text-gray-500 mb-6">
+      Showing {startIndex + 1}-{Math.min(startIndex + ITEMS_PER_PAGE, allNews.length)} of {allNews.length} articles
+    </p>
+
+    <!-- News grid -->
+    {paginatedNews.length > 0 ? (
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {paginatedNews.map((news) => (
+          <NewsCard news={news} />
+        ))}
+      </div>
+    ) : (
+      <div class="text-center py-12 bg-gray-50 rounded-xl">
+        <p class="text-gray-600">No news articles found.</p>
+        {tag && (
+          <a href="/news/" class="text-[--color-galaxy-orange] hover:underline mt-2 inline-block">
+            Clear filter
+          </a>
+        )}
+      </div>
+    )}
+
+    <!-- Pagination -->
+    <Pagination currentPage={currentPage} totalPages={totalPages} baseUrl={baseUrl} />
+  </div>
+</Default>

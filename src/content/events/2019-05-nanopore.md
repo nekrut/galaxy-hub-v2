@@ -1,0 +1,15 @@
+---
+title: "It is all about accessibility: Galaxy as a framework for democratizing Oxford Nanopore data analysis"
+date: "2019-05-22"
+days: 3
+continent: EU
+location:
+  name: London Calling 2019, London, United Kingdom
+contact: Milad Miladi
+subsites:
+  - global
+  - us
+external_url: https://londoncallingconf.co.uk/lc19/speakers?field_talk_value=data#Itisallaboutaccessibility%3AGalaxyasaframeworkfordemocratizingOxfordNanoporedataanalysisMiladMiladi&modal=Itisallaboutaccessibility%3AGalaxyasaframeworkfordemocratizingOxfordNanoporedataanalysisMiladMiladi
+---
+
+

@@ -1,0 +1,17 @@
+---
+title: Quality Control of Next Generation Sequencing Reads
+date: "2017-11-20"
+days: 1
+tease: Half day workshop on assessing quality and filtering of FASTQ format data
+continent: EU
+location:
+  name: University of Aberdeen, Scotland, United Kingdom
+gtn: true
+contact: Sophie Shaw
+subsites:
+  - global
+  - us
+external_url: https://www.abdn.ac.uk/genomics/documents/201718_Workshops/Quality_Control_2017.pdf
+---
+
+

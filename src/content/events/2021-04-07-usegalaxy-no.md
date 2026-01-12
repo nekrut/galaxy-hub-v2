@@ -1,0 +1,21 @@
+---
+title: Using the Norwegian e-infrastructure for Life Science and usegalaxy.no
+date: "2021-04-07"
+days: 1
+tease: Online course by ELIXIR Norway
+continent: EU
+location:
+  name: ELIXIR Norway, Online, Norway
+  url: ""
+gtn: true
+contact: ELIXIR Norway
+tags:
+  - training
+subsites:
+  - all-eu
+  - global
+  - us
+external_url: https://elixir.no/news/55/63/Online-course-by-ELIXIR-Norway-Using-the-Norwegian-e-infrastructure-for-Life-Science-and-usegalaxy.no
+---
+
+Online course on using the Norwegian e-infrastructure for Life Science (NeLS) and the national supported Galaxy (usegalaxy.no).

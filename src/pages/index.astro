@@ -1,0 +1,144 @@
+---
+import Default from '../layouts/Default.astro';
+import { getNews, getEvents, formatDate } from '../lib/content';
+import NewsCard from '../components/NewsCard.astro';
+import EventCard from '../components/EventCard.astro';
+
+// Get latest news and upcoming events
+const latestNews = await getNews({ limit: 6 });
+const upcomingEvents = await getEvents({ upcoming: true, limit: 6 });
+---
+
+<Default title="Galaxy Community Hub">
+  <!-- Hero Section -->
+  <section class="bg-gradient-to-br from-[--color-galaxy-blue] to-[--color-galaxy-dark] text-white py-20">
+    <div class="container mx-auto px-4 text-center">
+      <h1 class="text-4xl md:text-6xl font-bold mb-6">
+        Galaxy Community Hub
+      </h1>
+      <p class="text-xl md:text-2xl text-gray-300 max-w-3xl mx-auto mb-8">
+        Open, web-based platform for accessible, reproducible, and transparent computational research.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a
+          href="https://usegalaxy.org"
+          class="inline-flex items-center justify-center px-8 py-3 bg-[--color-galaxy-orange] text-white font-semibold rounded-lg hover:opacity-90 transition-opacity"
+        >
+          Use Galaxy
+        </a>
+        <a
+          href="/about/"
+          class="inline-flex items-center justify-center px-8 py-3 bg-white/10 text-white font-semibold rounded-lg hover:bg-white/20 transition-colors"
+        >
+          Learn More
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Links Section -->
+  <section class="py-16 bg-gray-50">
+    <div class="container mx-auto px-4">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <a href="/use/" class="group p-6 bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow">
+          <div class="w-12 h-12 bg-[--color-galaxy-orange]/10 rounded-lg flex items-center justify-center mb-4 group-hover:bg-[--color-galaxy-orange]/20 transition-colors">
+            <svg class="w-6 h-6 text-[--color-galaxy-orange]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </div>
+          <h3 class="text-xl font-semibold mb-2 text-[--color-galaxy-blue]">Use Galaxy</h3>
+          <p class="text-gray-600">Access Galaxy servers worldwide. Find the right platform for your research.</p>
+        </a>
+
+        <a href="https://training.galaxyproject.org" class="group p-6 bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow">
+          <div class="w-12 h-12 bg-[--color-galaxy-orange]/10 rounded-lg flex items-center justify-center mb-4 group-hover:bg-[--color-galaxy-orange]/20 transition-colors">
+            <svg class="w-6 h-6 text-[--color-galaxy-orange]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+          </div>
+          <h3 class="text-xl font-semibold mb-2 text-[--color-galaxy-blue]">Learn Galaxy</h3>
+          <p class="text-gray-600">Access tutorials and training materials. Start your Galaxy journey today.</p>
+        </a>
+
+        <a href="/community/" class="group p-6 bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow">
+          <div class="w-12 h-12 bg-[--color-galaxy-orange]/10 rounded-lg flex items-center justify-center mb-4 group-hover:bg-[--color-galaxy-orange]/20 transition-colors">
+            <svg class="w-6 h-6 text-[--color-galaxy-orange]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+            </svg>
+          </div>
+          <h3 class="text-xl font-semibold mb-2 text-[--color-galaxy-blue]">Join Community</h3>
+          <p class="text-gray-600">Connect with researchers and developers worldwide. Be part of Galaxy.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Latest News Section -->
+  <section class="py-16">
+    <div class="container mx-auto px-4">
+      <div class="flex items-center justify-between mb-8">
+        <h2 class="text-3xl font-bold text-[--color-galaxy-blue]">Latest News</h2>
+        <a href="/news/" class="text-[--color-galaxy-orange] hover:underline font-medium">
+          View all news &rarr;
+        </a>
+      </div>
+
+      {latestNews.length > 0 ? (
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {latestNews.map((news) => (
+            <NewsCard news={news} />
+          ))}
+        </div>
+      ) : (
+        <p class="text-gray-600">No news articles yet. Run the migration script to import content.</p>
+      )}
+    </div>
+  </section>
+
+  <!-- Upcoming Events Section -->
+  <section class="py-16 bg-gray-50">
+    <div class="container mx-auto px-4">
+      <div class="flex items-center justify-between mb-8">
+        <h2 class="text-3xl font-bold text-[--color-galaxy-blue]">Upcoming Events</h2>
+        <a href="/events/" class="text-[--color-galaxy-orange] hover:underline font-medium">
+          View all events &rarr;
+        </a>
+      </div>
+
+      {upcomingEvents.length > 0 ? (
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {upcomingEvents.map((event) => (
+            <EventCard event={event} />
+          ))}
+        </div>
+      ) : (
+        <p class="text-gray-600">No upcoming events. Run the migration script to import content.</p>
+      )}
+    </div>
+  </section>
+
+  <!-- Galaxy Stats Section -->
+  <section class="py-16">
+    <div class="container mx-auto px-4 text-center">
+      <h2 class="text-3xl font-bold text-[--color-galaxy-blue] mb-12">Galaxy by the Numbers</h2>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+        <div>
+          <p class="text-4xl font-bold text-[--color-galaxy-orange]">250K+</p>
+          <p class="text-gray-600 mt-2">Active Users</p>
+        </div>
+        <div>
+          <p class="text-4xl font-bold text-[--color-galaxy-orange]">10K+</p>
+          <p class="text-gray-600 mt-2">Tools Available</p>
+        </div>
+        <div>
+          <p class="text-4xl font-bold text-[--color-galaxy-orange]">100+</p>
+          <p class="text-gray-600 mt-2">Public Servers</p>
+        </div>
+        <div>
+          <p class="text-4xl font-bold text-[--color-galaxy-orange]">19+</p>
+          <p class="text-gray-600 mt-2">Years of Development</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Default>

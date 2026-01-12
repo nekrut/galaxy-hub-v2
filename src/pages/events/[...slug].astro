@@ -1,0 +1,181 @@
+---
+import { getCollection } from 'astro:content';
+import Default from '../../layouts/Default.astro';
+import { formatDate } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const events = await getCollection('events');
+  return events.map((entry) => ({
+    params: { slug: entry.slug },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await entry.render();
+
+const { title, date, days, tease, location, continent, contact, tags, external_url, gtn, links } = entry.data;
+
+// Calculate end date
+const endDate = new Date(date);
+endDate.setDate(endDate.getDate() + (days || 1) - 1);
+
+// Continent labels
+const continentLabels: Record<string, string> = {
+  NA: 'North America',
+  EU: 'Europe',
+  AS: 'Asia',
+  AF: 'Africa',
+  OC: 'Oceania',
+  SA: 'South America',
+  GL: 'Global/Online',
+};
+---
+
+<Default
+  title={title}
+  description={tease}
+  type="article"
+>
+  <article class="container mx-auto px-4 py-12 max-w-4xl">
+    <!-- Breadcrumb -->
+    <nav class="text-sm mb-8" aria-label="Breadcrumb">
+      <ol class="flex items-center gap-2 text-gray-500">
+        <li><a href="/" class="hover:text-[--color-galaxy-orange]">Home</a></li>
+        <li>/</li>
+        <li><a href="/events/" class="hover:text-[--color-galaxy-orange]">Events</a></li>
+        <li>/</li>
+        <li class="text-gray-700 truncate max-w-xs" aria-current="page">{title}</li>
+      </ol>
+    </nav>
+
+    <!-- Header -->
+    <header class="mb-8">
+      <div class="flex flex-wrap gap-2 mb-4">
+        {continent && (
+          <span class="text-sm px-3 py-1 bg-gray-100 text-gray-700 rounded-full">
+            {continentLabels[continent] || continent}
+          </span>
+        )}
+        {gtn && (
+          <span class="text-sm px-3 py-1 bg-green-100 text-green-700 rounded-full">
+            GTN Training
+          </span>
+        )}
+      </div>
+
+      <h1 class="text-3xl md:text-4xl font-bold text-[--color-galaxy-blue] mb-4">
+        {title}
+      </h1>
+
+      {tags && tags.length > 0 && (
+        <div class="flex flex-wrap gap-2 mt-4">
+          {tags.map((tag) => (
+            <a
+              href={`/events/?tag=${encodeURIComponent(tag)}`}
+              class="text-sm px-3 py-1 bg-gray-100 text-gray-600 rounded-full hover:bg-[--color-galaxy-orange]/10 hover:text-[--color-galaxy-orange] transition-colors"
+            >
+              {tag}
+            </a>
+          ))}
+        </div>
+      )}
+    </header>
+
+    <!-- Event details card -->
+    <div class="bg-gray-50 rounded-xl p-6 mb-8">
+      <dl class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <!-- Date -->
+        <div>
+          <dt class="text-sm text-gray-500 mb-1">Date</dt>
+          <dd class="font-medium text-[--color-galaxy-blue]">
+            {formatDate(date)}
+            {days && days > 1 && (
+              <span> - {formatDate(endDate)}</span>
+            )}
+          </dd>
+        </div>
+
+        <!-- Duration -->
+        {days && days > 1 && (
+          <div>
+            <dt class="text-sm text-gray-500 mb-1">Duration</dt>
+            <dd class="font-medium text-[--color-galaxy-blue]">{days} days</dd>
+          </div>
+        )}
+
+        <!-- Location -->
+        {location?.name && (
+          <div>
+            <dt class="text-sm text-gray-500 mb-1">Location</dt>
+            <dd class="font-medium text-[--color-galaxy-blue]">
+              {location.url ? (
+                <a href={location.url} class="hover:text-[--color-galaxy-orange]" target="_blank" rel="noopener noreferrer">
+                  {location.name}
+                </a>
+              ) : (
+                location.name
+              )}
+            </dd>
+          </div>
+        )}
+
+        <!-- Contact -->
+        {contact && (
+          <div>
+            <dt class="text-sm text-gray-500 mb-1">Contact</dt>
+            <dd class="font-medium text-[--color-galaxy-blue]">{contact}</dd>
+          </div>
+        )}
+      </dl>
+
+      <!-- External URL / Registration -->
+      {external_url && (
+        <div class="mt-6 pt-6 border-t border-gray-200">
+          <a
+            href={external_url}
+            class="inline-flex items-center gap-2 px-6 py-3 bg-[--color-galaxy-orange] text-white font-semibold rounded-lg hover:opacity-90 transition-opacity"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Event Website
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+            </svg>
+          </a>
+        </div>
+      )}
+
+      <!-- Additional links -->
+      {links && links.length > 0 && (
+        <div class="mt-4 flex flex-wrap gap-4">
+          {links.map((link) => (
+            <a
+              href={link.url}
+              class="text-[--color-galaxy-orange] hover:underline"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {link.text}
+            </a>
+          ))}
+        </div>
+      )}
+    </div>
+
+    {/* Content */}
+    <div class="prose prose-lg max-w-none">
+      <Content />
+    </div>
+
+    {/* Footer */}
+    <footer class="mt-12 pt-8 border-t border-gray-200">
+      <a
+        href="/events/"
+        class="text-[--color-galaxy-orange] hover:underline font-medium"
+      >
+        &larr; Back to Events
+      </a>
+    </footer>
+  </article>
+</Default>

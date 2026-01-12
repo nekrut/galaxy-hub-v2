@@ -1,0 +1,151 @@
+---
+import Default from '../../layouts/Default.astro';
+import { getPlatforms } from '../../lib/content';
+
+// Get all platforms
+const platforms = await getPlatforms();
+
+// Group by scope
+const usegalaxyServers = platforms.filter(p => {
+  const scope = p.data.scope;
+  return Array.isArray(scope) ? scope.includes('usegalaxy') : scope === 'usegalaxy';
+});
+
+const publicServers = platforms.filter(p => {
+  const scope = p.data.scope;
+  const isUsegalaxy = Array.isArray(scope) ? scope.includes('usegalaxy') : scope === 'usegalaxy';
+  return !isUsegalaxy;
+});
+---
+
+<Default
+  title="Use Galaxy"
+  description="Find Galaxy servers worldwide. Access public Galaxy instances for your research."
+>
+  <div class="container mx-auto px-4 py-12">
+    <!-- Header -->
+    <div class="mb-12">
+      <h1 class="text-4xl font-bold text-[--color-galaxy-blue] mb-4">
+        Use Galaxy
+      </h1>
+      <p class="text-gray-600 text-lg max-w-3xl">
+        Galaxy is available worldwide through multiple public servers. Choose a server based on your location,
+        data requirements, or specific tools needed for your research.
+      </p>
+    </div>
+
+    <!-- Main UseGalaxy servers -->
+    <section class="mb-16">
+      <h2 class="text-2xl font-bold text-[--color-galaxy-blue] mb-6">
+        Main UseGalaxy Servers
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <a
+          href="https://usegalaxy.org"
+          class="group p-6 bg-gradient-to-br from-[--color-galaxy-blue] to-[--color-galaxy-dark] text-white rounded-xl hover:shadow-lg transition-shadow"
+        >
+          <h3 class="text-xl font-bold mb-2 group-hover:text-[--color-galaxy-orange] transition-colors">
+            UseGalaxy.org
+          </h3>
+          <p class="text-gray-300 text-sm mb-4">United States</p>
+          <p class="text-gray-200 text-sm">
+            Main Galaxy server hosted at Penn State and Johns Hopkins.
+          </p>
+        </a>
+
+        <a
+          href="https://usegalaxy.eu"
+          class="group p-6 bg-gradient-to-br from-[--color-galaxy-blue] to-[--color-galaxy-dark] text-white rounded-xl hover:shadow-lg transition-shadow"
+        >
+          <h3 class="text-xl font-bold mb-2 group-hover:text-[--color-galaxy-orange] transition-colors">
+            UseGalaxy.eu
+          </h3>
+          <p class="text-gray-300 text-sm mb-4">Europe</p>
+          <p class="text-gray-200 text-sm">
+            European Galaxy server hosted at the University of Freiburg.
+          </p>
+        </a>
+
+        <a
+          href="https://usegalaxy.org.au"
+          class="group p-6 bg-gradient-to-br from-[--color-galaxy-blue] to-[--color-galaxy-dark] text-white rounded-xl hover:shadow-lg transition-shadow"
+        >
+          <h3 class="text-xl font-bold mb-2 group-hover:text-[--color-galaxy-orange] transition-colors">
+            UseGalaxy.org.au
+          </h3>
+          <p class="text-gray-300 text-sm mb-4">Australia</p>
+          <p class="text-gray-200 text-sm">
+            Australian Galaxy server hosted by Australian BioCommons.
+          </p>
+        </a>
+      </div>
+    </section>
+
+    <!-- Public Servers -->
+    <section>
+      <div class="flex items-center justify-between mb-6">
+        <h2 class="text-2xl font-bold text-[--color-galaxy-blue]">
+          Public Galaxy Servers
+        </h2>
+        <span class="text-sm text-gray-500">
+          {platforms.length} servers available
+        </span>
+      </div>
+
+      {platforms.length > 0 ? (
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {platforms.map((platform) => (
+            <article class="bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow overflow-hidden border border-gray-100">
+              <div class="p-5">
+                {platform.data.image && (
+                  <div class="h-12 mb-4 flex items-center">
+                    <img
+                      src={platform.data.image}
+                      alt=""
+                      class="h-full w-auto object-contain"
+                      loading="lazy"
+                    />
+                  </div>
+                )}
+
+                <h3 class="text-lg font-semibold text-[--color-galaxy-blue] mb-2">
+                  <a
+                    href={`/use/${platform.slug}/`}
+                    class="hover:text-[--color-galaxy-orange] transition-colors"
+                  >
+                    {platform.data.title}
+                  </a>
+                </h3>
+
+                <p class="text-gray-600 text-sm line-clamp-3 mb-4">
+                  {platform.data.summary}
+                </p>
+
+                <div class="flex items-center gap-4">
+                  <a
+                    href={platform.data.url}
+                    class="text-sm text-[--color-galaxy-orange] hover:underline font-medium"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Visit Server &rarr;
+                  </a>
+                  <a
+                    href={`/use/${platform.slug}/`}
+                    class="text-sm text-gray-500 hover:text-gray-700"
+                  >
+                    Details
+                  </a>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      ) : (
+        <div class="text-center py-12 bg-gray-50 rounded-xl">
+          <p class="text-gray-600">No platforms yet. Run the migration script to import content.</p>
+        </div>
+      )}
+    </section>
+  </div>
+</Default>

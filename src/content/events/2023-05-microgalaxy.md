@@ -1,0 +1,15 @@
+---
+title: microGalaxy Community Call
+date: "2023-05-04"
+days: 1
+tease: microGalaxy is a communities of practice focusing on microbial data analysis with Galaxy
+continent: GL
+location:
+  name: Online, Global
+contact: Bérénice Batut
+subsites:
+  - all
+external_url: https://docs.google.com/document/d/13VjcUjStuIp7bK29e74k8Nqb7N4lmVcg1ioArEWr254/edit
+---
+
+

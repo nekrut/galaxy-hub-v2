@@ -1,0 +1,63 @@
+---
+import Bare from '../../../layouts/Bare.astro';
+import { getNews, formatDate } from '../../../lib/content';
+
+// Define static paths for subsites
+export function getStaticPaths() {
+  return [
+    { params: { subsite: 'global' } },
+    { params: { subsite: 'eu' } },
+    { params: { subsite: 'us' } },
+    { params: { subsite: 'au' } },
+    { params: { subsite: 'fr' } },
+    { params: { subsite: 'freiburg' } },
+  ];
+}
+
+const { subsite } = Astro.params;
+const news = await getNews({ subsite, limit: 10 });
+---
+
+<Bare title={`Galaxy ${subsite?.toUpperCase()} News`}>
+  <h2 style="margin-top: 0; color: #2c3143; font-size: 1.25rem; margin-bottom: 1rem;">
+    Latest News
+  </h2>
+
+  {news.length > 0 ? (
+    <ul style="list-style: none; padding: 0; margin: 0;">
+      {news.map((item) => (
+        <li style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #eee;">
+          <a
+            href={item.data.external_url || `https://galaxyproject.org/news/${item.slug}/`}
+            style="color: #f47d21; text-decoration: none; font-weight: 500;"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {item.data.title}
+          </a>
+          <br />
+          <small style="color: #666;">
+            {formatDate(item.data.date)}
+          </small>
+          {item.data.tease && (
+            <p style="margin: 0.5rem 0 0; color: #444; font-size: 0.9rem;">
+              {item.data.tease}
+            </p>
+          )}
+        </li>
+      ))}
+    </ul>
+  ) : (
+    <p>No news available.</p>
+  )}
+
+  <p style="margin-top: 1rem;">
+    <a
+      href={`https://galaxyproject.org/${subsite}/news/`}
+      style="color: #f47d21;"
+      target="_blank"
+    >
+      View all news &rarr;
+    </a>
+  </p>
+</Bare>

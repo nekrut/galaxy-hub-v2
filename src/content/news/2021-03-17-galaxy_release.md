@@ -1,0 +1,14 @@
+---
+title: "[GTN news] Galaxy 21.01 released!"
+date: "2021-03-17"
+authors: Helena Rasche
+tags:
+  - training
+  - gtn-news
+subsites:
+  - all
+main_subsite: global
+external_url: https://training.galaxyproject.org/training-material/news/2021/03/17/galaxy_release.html
+---
+
+The Galaxy Team is pleased to announce the release of Galaxy 21.01! Workflows are the absolute ✨star✨, followed closely by the new Remote Files interface and much more.

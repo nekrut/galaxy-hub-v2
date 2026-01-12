@@ -1,0 +1,113 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatDate } from '../lib/content';
+
+interface Props {
+  event: CollectionEntry<'events'>;
+}
+
+const { event } = Astro.props;
+const { title, date, days, tease, location, continent, tags, external_url, gtn } = event.data;
+
+// Calculate end date
+const endDate = new Date(date);
+endDate.setDate(endDate.getDate() + (days || 1) - 1);
+
+// Determine the link URL
+const href = external_url || `/events/${event.slug}/`;
+const isExternal = !!external_url;
+
+// Continent labels
+const continentLabels: Record<string, string> = {
+  NA: 'North America',
+  EU: 'Europe',
+  AS: 'Asia',
+  AF: 'Africa',
+  OC: 'Oceania',
+  SA: 'South America',
+  GL: 'Global/Online',
+};
+---
+
+<article class="bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow overflow-hidden">
+  <div class="flex">
+    <!-- Date Badge -->
+    <div class="bg-[--color-galaxy-blue] text-white p-4 flex flex-col items-center justify-center min-w-20">
+      <span class="text-2xl font-bold">{date.getDate()}</span>
+      <span class="text-sm uppercase">{date.toLocaleString('en-US', { month: 'short' })}</span>
+      <span class="text-xs opacity-75">{date.getFullYear()}</span>
+    </div>
+
+    <!-- Content -->
+    <div class="p-4 flex-1">
+      <div class="flex items-start gap-2 flex-wrap mb-2">
+        {continent && (
+          <span class="text-xs px-2 py-1 bg-gray-100 text-gray-600 rounded-full">
+            {continentLabels[continent] || continent}
+          </span>
+        )}
+        {gtn && (
+          <span class="text-xs px-2 py-1 bg-green-100 text-green-700 rounded-full">
+            GTN
+          </span>
+        )}
+        {days && days > 1 && (
+          <span class="text-xs text-gray-500">
+            {days} days
+          </span>
+        )}
+      </div>
+
+      <h3 class="text-lg font-semibold text-[--color-galaxy-blue] line-clamp-2">
+        <a
+          href={href}
+          class="hover:text-[--color-galaxy-orange] transition-colors"
+          target={isExternal ? "_blank" : undefined}
+          rel={isExternal ? "noopener noreferrer" : undefined}
+        >
+          {title}
+          {isExternal && (
+            <svg class="inline w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+            </svg>
+          )}
+        </a>
+      </h3>
+
+      {location?.name && (
+        <p class="text-sm text-gray-500 mt-1 flex items-center gap-1">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+          {location.url ? (
+            <a href={location.url} class="hover:text-[--color-galaxy-orange]" target="_blank" rel="noopener noreferrer">
+              {location.name}
+            </a>
+          ) : (
+            location.name
+          )}
+        </p>
+      )}
+
+      {tease && (
+        <p class="text-gray-600 mt-2 text-sm line-clamp-2">
+          {tease}
+        </p>
+      )}
+
+      {tags && tags.length > 0 && (
+        <div class="flex flex-wrap gap-2 mt-3">
+          {tags.slice(0, 3).map((tag) => (
+            <a
+              href={`/events/?tag=${encodeURIComponent(tag)}`}
+              class="text-xs px-2 py-1 bg-gray-100 text-gray-600 rounded-full hover:bg-[--color-galaxy-orange]/10 hover:text-[--color-galaxy-orange] transition-colors"
+            >
+              {tag}
+            </a>
+          ))}
+        </div>
+      )}
+    </div>
+  </div>
+</article>

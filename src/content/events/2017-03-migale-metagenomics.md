@@ -1,0 +1,16 @@
+---
+title: Analyse de données métagénomiques 16S
+date: "2017-03-27"
+days: 4
+tease: Part of Cycle "Bioinformatique par la pratique" 2017
+continent: EU
+location:
+  name: Cycle "Bioinformatique par la pratique" 2017, INRA, Jouy-en-Josas, France
+contact: Mahendra Mariadassou, Anne-Laure Abraham, Olivier Rué, Sandra Dérozier
+subsites:
+  - global
+  - us
+external_url: http://migale.jouy.inra.fr/sites/all/downloads/Migale/Formations/2017/module20.pdf
+---
+
+

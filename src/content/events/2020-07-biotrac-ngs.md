@@ -1,0 +1,16 @@
+---
+title: Next Generation Sequencing (NGS) Introduction
+date: "2020-07-22"
+days: 3
+tease: 3 day training workshop from BioTrac
+continent: NA
+location:
+  name: Bethesda, Maryland, United States
+contact: Sijung Yun
+subsites:
+  - global
+  - us
+external_url: https://biotrac.com/ngs-intro-offsite/
+---
+
+

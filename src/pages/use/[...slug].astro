@@ -1,0 +1,166 @@
+---
+import { getCollection } from 'astro:content';
+import Default from '../../layouts/Default.astro';
+
+export async function getStaticPaths() {
+  const platforms = await getCollection('platforms');
+  return platforms.map((entry) => ({
+    params: { slug: entry.slug },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await entry.render();
+
+const { title, url, summary, image, platforms, comments, user_support, quotas, citations, pub_libraries, sponsors } = entry.data;
+---
+
+<Default
+  title={title}
+  description={summary}
+  image={image}
+>
+  <article class="container mx-auto px-4 py-12 max-w-4xl">
+    <!-- Breadcrumb -->
+    <nav class="text-sm mb-8" aria-label="Breadcrumb">
+      <ol class="flex items-center gap-2 text-gray-500">
+        <li><a href="/" class="hover:text-[--color-galaxy-orange]">Home</a></li>
+        <li>/</li>
+        <li><a href="/use/" class="hover:text-[--color-galaxy-orange]">Use Galaxy</a></li>
+        <li>/</li>
+        <li class="text-gray-700 truncate max-w-xs" aria-current="page">{title}</li>
+      </ol>
+    </nav>
+
+    <!-- Header -->
+    <header class="mb-8">
+      <div class="flex items-start gap-6">
+        {image && (
+          <div class="hidden sm:block w-24 h-24 flex-shrink-0">
+            <img
+              src={image}
+              alt=""
+              class="w-full h-full object-contain"
+            />
+          </div>
+        )}
+        <div>
+          <h1 class="text-3xl md:text-4xl font-bold text-[--color-galaxy-blue] mb-4">
+            {title}
+          </h1>
+          <p class="text-gray-600 text-lg">
+            {summary}
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Access button -->
+    <div class="mb-8">
+      <a
+        href={url}
+        class="inline-flex items-center gap-2 px-6 py-3 bg-[--color-galaxy-orange] text-white font-semibold rounded-lg hover:opacity-90 transition-opacity"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Access {title}
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+        </svg>
+      </a>
+    </div>
+
+    <!-- Platform instances -->
+    {platforms && platforms.length > 0 && (
+      <section class="mb-8">
+        <h2 class="text-xl font-semibold text-[--color-galaxy-blue] mb-4">Available Instances</h2>
+        <div class="bg-gray-50 rounded-lg p-4">
+          <ul class="space-y-3">
+            {platforms.map((p) => (
+              <li class="flex items-center gap-4">
+                <span class="text-sm px-2 py-1 bg-white rounded text-gray-600 border">
+                  {p.platform_group}
+                </span>
+                <a
+                  href={p.platform_url}
+                  class="text-[--color-galaxy-orange] hover:underline"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {p.platform_text}
+                </a>
+                {p.platform_location && (
+                  <span class="text-sm text-gray-500">({p.platform_location})</span>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )}
+
+    <!-- Comments / Description -->
+    {comments && comments.length > 0 && (
+      <section class="mb-8">
+        <h2 class="text-xl font-semibold text-[--color-galaxy-blue] mb-4">About</h2>
+        <div class="prose max-w-none">
+          {comments.map((comment) => (
+            <p set:html={comment} />
+          ))}
+        </div>
+      </section>
+    )}
+
+    <!-- User Support -->
+    {user_support && user_support.length > 0 && (
+      <section class="mb-8">
+        <h2 class="text-xl font-semibold text-[--color-galaxy-blue] mb-4">User Support</h2>
+        <ul class="list-disc list-inside space-y-2 text-gray-600">
+          {user_support.map((support) => (
+            <li set:html={support} />
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <!-- Quotas -->
+    {quotas && quotas.length > 0 && (
+      <section class="mb-8">
+        <h2 class="text-xl font-semibold text-[--color-galaxy-blue] mb-4">Quotas</h2>
+        <ul class="list-disc list-inside space-y-2 text-gray-600">
+          {quotas.map((quota) => (
+            <li>{quota}</li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <!-- Sponsors -->
+    {sponsors && sponsors.length > 0 && (
+      <section class="mb-8">
+        <h2 class="text-xl font-semibold text-[--color-galaxy-blue] mb-4">Sponsors</h2>
+        <ul class="list-disc list-inside space-y-2 text-gray-600">
+          {sponsors.map((sponsor) => (
+            <li set:html={sponsor} />
+          ))}
+        </ul>
+      </section>
+    )}
+
+    {/* Content */}
+    <div class="prose prose-lg max-w-none">
+      <Content />
+    </div>
+
+    {/* Footer */}
+    <footer class="mt-12 pt-8 border-t border-gray-200">
+      <a
+        href="/use/"
+        class="text-[--color-galaxy-orange] hover:underline font-medium"
+      >
+        &larr; Back to Use Galaxy
+      </a>
+    </footer>
+  </article>
+</Default>

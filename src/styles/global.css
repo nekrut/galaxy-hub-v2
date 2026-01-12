@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+/* Galaxy brand colors */
+@theme {
+  --color-galaxy-blue: #2c3143;
+  --color-galaxy-orange: #f47d21;
+  --color-galaxy-light: #f8f9fa;
+  --color-galaxy-dark: #1a1d2e;
+}
+
+/* Base styles */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Skip to content link for accessibility */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: var(--color-galaxy-blue);
+  color: white;
+  padding: 8px;
+  z-index: 100;
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Prose content styling */
+.prose {
+  max-width: 65ch;
+}
+
+.prose h1,
+.prose h2,
+.prose h3,
+.prose h4,
+.prose h5,
+.prose h6 {
+  color: var(--color-galaxy-blue);
+  font-weight: 600;
+}
+
+.prose a {
+  color: var(--color-galaxy-orange);
+  text-decoration: underline;
+}
+
+.prose a:hover {
+  opacity: 0.8;
+}

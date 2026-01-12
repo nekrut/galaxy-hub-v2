@@ -1,0 +1,17 @@
+---
+title: Single-Cell RNAseq Training Course 2020 - POSTPONED
+date: "2020-04-20"
+days: 5
+tease: For bench-based researchers planning a single-cell project.
+continent: EU
+location:
+  name: Earlham Institute, Norwich, United Kingdom
+gtn: true
+contact: training @ earlham . ac . uk
+subsites:
+  - global
+  - us
+external_url: https://www.earlham.ac.uk/single-cell-rnaseq-2020
+---
+
+

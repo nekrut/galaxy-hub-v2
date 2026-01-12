@@ -1,0 +1,69 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatDate } from '../lib/content';
+
+interface Props {
+  news: CollectionEntry<'news'>;
+}
+
+const { news } = Astro.props;
+const { title, date, tease, tags, image, external_url } = news.data;
+
+// Determine the link URL
+const href = external_url || `/news/${news.slug}/`;
+const isExternal = !!external_url;
+---
+
+<article class="bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow overflow-hidden">
+  {image && (
+    <a href={href} class="block aspect-video overflow-hidden">
+      <img
+        src={image}
+        alt=""
+        class="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+        loading="lazy"
+      />
+    </a>
+  )}
+
+  <div class="p-5">
+    <time datetime={date.toISOString()} class="text-sm text-gray-500">
+      {formatDate(date)}
+    </time>
+
+    <h3 class="text-lg font-semibold mt-2 text-[--color-galaxy-blue] line-clamp-2">
+      <a
+        href={href}
+        class="hover:text-[--color-galaxy-orange] transition-colors"
+        target={isExternal ? "_blank" : undefined}
+        rel={isExternal ? "noopener noreferrer" : undefined}
+      >
+        {title}
+        {isExternal && (
+          <svg class="inline w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+          </svg>
+        )}
+      </a>
+    </h3>
+
+    {tease && (
+      <p class="text-gray-600 mt-2 text-sm line-clamp-3">
+        {tease}
+      </p>
+    )}
+
+    {tags && tags.length > 0 && (
+      <div class="flex flex-wrap gap-2 mt-4">
+        {tags.slice(0, 3).map((tag) => (
+          <a
+            href={`/news/?tag=${encodeURIComponent(tag)}`}
+            class="text-xs px-2 py-1 bg-gray-100 text-gray-600 rounded-full hover:bg-[--color-galaxy-orange]/10 hover:text-[--color-galaxy-orange] transition-colors"
+          >
+            {tag}
+          </a>
+        ))}
+      </div>
+    )}
+  </div>
+</article>

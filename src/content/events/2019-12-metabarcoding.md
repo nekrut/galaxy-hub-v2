@@ -1,0 +1,16 @@
+---
+title: Formation metabarcoding 2019
+date: "2019-12-02"
+days: 5
+tease: "Date limite des inscriptions : lundi 15 juillet 2019."
+continent: EU
+location:
+  name: Station Biologique de Roscoff, Roscoff, France
+contact: Laure Quintric, Patrick Durand, Erwan Corre
+subsites:
+  - global
+  - us
+external_url: https://wwz.ifremer.fr/Recherche-Technologie/Departements-scientifiques/Departement-Infrastructures-de-Recherche-et-Systemes-d-Information/Activites/Bioinformatique/Formation-metabarcoding-2019
+---
+
+

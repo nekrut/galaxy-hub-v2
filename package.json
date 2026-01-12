@@ -1,0 +1,34 @@
+{
+  "name": "galaxy-hub-v2",
+  "type": "module",
+  "version": "0.0.1",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "migrate": "npx ts-node --esm scripts/migrate-content.ts",
+    "migrate:dry": "npx ts-node --esm scripts/migrate-content.ts --dry-run",
+    "check": "astro check",
+    "lint": "eslint src --ext .ts,.astro,.vue"
+  },
+  "dependencies": {
+    "@astrojs/rss": "^4.0.14",
+    "@astrojs/sitemap": "^3.6.1",
+    "@astrojs/vue": "^5.1.4",
+    "@tailwindcss/vite": "^4.1.18",
+    "astro": "^5.16.8",
+    "astro-pagefind": "^1.8.5",
+    "js-yaml": "^4.1.1",
+    "tailwindcss": "^4.1.18",
+    "vue": "^3.5.26",
+    "yaml": "^2.8.2",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^22.15.21",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.8.3"
+  }
+}

@@ -1,0 +1,16 @@
+---
+title: Introduction to Galaxy
+date: "2017-02-06"
+days: 1
+tease: Galaxy in Daejeon, South Korea
+continent: AS
+location:
+  name: KTHRD, Daejeon, South Korea
+gtn: true
+contact: Mallory Freeberg, Mo Heydarian
+subsites:
+  - global
+  - us
+---
+
+A Galaxy workshop at KTHRD in Daejeon, South Korea

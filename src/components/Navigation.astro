@@ -1,0 +1,155 @@
+---
+const navItems = [
+  { label: 'Use Galaxy', href: '/use/', dropdown: null },
+  {
+    label: 'Learn',
+    href: '#',
+    dropdown: [
+      { label: 'Training', href: 'https://training.galaxyproject.org' },
+      { label: 'Tutorials', href: '/learn/' },
+      { label: 'FAQ', href: '/support/' },
+    ]
+  },
+  {
+    label: 'Community',
+    href: '/community/',
+    dropdown: [
+      { label: 'Events', href: '/events/' },
+      { label: 'News', href: '/news/' },
+      { label: 'Blog', href: '/blog/' },
+    ]
+  },
+  {
+    label: 'Develop',
+    href: '/develop/',
+    dropdown: [
+      { label: 'GitHub', href: 'https://github.com/galaxyproject/galaxy' },
+      { label: 'Docs', href: 'https://docs.galaxyproject.org' },
+      { label: 'API', href: 'https://docs.galaxyproject.org/en/latest/api/api.html' },
+    ]
+  },
+  { label: 'About', href: '/about/', dropdown: null },
+];
+
+const currentPath = Astro.url.pathname;
+---
+
+<header class="bg-[--color-galaxy-blue] text-white sticky top-0 z-50">
+  <nav class="container mx-auto px-4 py-3" aria-label="Main navigation">
+    <div class="flex items-center justify-between">
+      <!-- Logo -->
+      <a href="/" class="flex items-center gap-2 text-xl font-bold hover:opacity-90 transition-opacity">
+        <img src="/images/galaxy-logo-white.svg" alt="" class="h-8 w-8" aria-hidden="true" />
+        <span>Galaxy</span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <ul class="hidden md:flex items-center gap-6" role="menubar">
+        {navItems.map((item) => (
+          <li role="none" class="relative group">
+            {item.dropdown ? (
+              <>
+                <button
+                  type="button"
+                  class="flex items-center gap-1 py-2 hover:text-[--color-galaxy-orange] transition-colors"
+                  aria-haspopup="true"
+                  aria-expanded="false"
+                  role="menuitem"
+                >
+                  {item.label}
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </button>
+                <ul
+                  class="absolute left-0 top-full mt-1 bg-white text-gray-900 rounded-lg shadow-lg py-2 min-w-48 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200"
+                  role="menu"
+                  aria-label={`${item.label} submenu`}
+                >
+                  {item.dropdown.map((subItem) => (
+                    <li role="none">
+                      <a
+                        href={subItem.href}
+                        class="block px-4 py-2 hover:bg-gray-100 hover:text-[--color-galaxy-orange]"
+                        role="menuitem"
+                      >
+                        {subItem.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            ) : (
+              <a
+                href={item.href}
+                class:list={[
+                  'py-2 hover:text-[--color-galaxy-orange] transition-colors',
+                  { 'text-[--color-galaxy-orange]': currentPath.startsWith(item.href) && item.href !== '/' }
+                ]}
+                role="menuitem"
+                aria-current={currentPath.startsWith(item.href) && item.href !== '/' ? 'page' : undefined}
+              >
+                {item.label}
+              </a>
+            )}
+          </li>
+        ))}
+      </ul>
+
+      <!-- Search Button -->
+      <div class="flex items-center gap-4">
+        <button
+          type="button"
+          class="p-2 hover:bg-white/10 rounded-lg transition-colors"
+          aria-label="Search"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+        </button>
+
+        <!-- Mobile menu button -->
+        <button
+          type="button"
+          class="md:hidden p-2 hover:bg-white/10 rounded-lg transition-colors"
+          aria-label="Toggle menu"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+        >
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation (hidden by default) -->
+    <div id="mobile-menu" class="hidden md:hidden mt-4 pb-4" role="menu">
+      <ul class="space-y-2">
+        {navItems.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class="block py-2 px-4 rounded-lg hover:bg-white/10"
+              role="menuitem"
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<script>
+  // Mobile menu toggle
+  const menuButton = document.querySelector('[aria-controls="mobile-menu"]');
+  const mobileMenu = document.getElementById('mobile-menu');
+
+  menuButton?.addEventListener('click', () => {
+    const isExpanded = menuButton.getAttribute('aria-expanded') === 'true';
+    menuButton.setAttribute('aria-expanded', String(!isExpanded));
+    mobileMenu?.classList.toggle('hidden');
+  });
+</script>

@@ -1,0 +1,37 @@
+---
+/**
+ * Bare layout for iframe embedding
+ *
+ * This layout provides minimal HTML structure with no navigation,
+ * footer, or unnecessary JavaScript. Designed to be embedded in
+ * other Galaxy instances via iframes.
+ */
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <style>
+      /* Minimal inline styles for iframe embedding */
+      body {
+        margin: 0;
+        padding: 1rem;
+        font-family: system-ui, -apple-system, sans-serif;
+        line-height: 1.6;
+      }
+    </style>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

@@ -1,0 +1,23 @@
+---
+title: RBC kick-off meeting & hackathon
+date: "2016-07-25"
+location:
+  city: Freiburg im Breisgau
+  country: Germany
+  name: Building 101
+  postal: 79110
+  region: Baden-Württemberg
+  street: Georges-Köhler-Allee 101
+tags:
+  - training
+  - talk
+subsites:
+  - eu
+  - freiburg
+supporters:
+  - denbi
+---
+
+Members of de.NBI RBC and RBC partner projects will introduce their techniques, e.g. git, conda, Galaxy, Docker, ansible, Flavours and teaching.
+
+More information you can find [here](https://gist.github.com/bgruening/a7851ac1a4748d85fca36ad5cf293aad)
